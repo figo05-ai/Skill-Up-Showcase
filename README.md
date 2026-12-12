@@ -3,8 +3,9 @@
 **An Arabic-first, frontend-only workforce operations showcase.**
 React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router · Recharts
 
-> **Live demo:** pending approved Vercel deployment. The verified URL will be added here after the
-> release review. No backend is required.
+> **Live demo:** [skill-up-showcase.vercel.app](https://skill-up-showcase.vercel.app)
+>
+> Production build verified. Frontend-only; no backend is required.
 
 [![React](https://img.shields.io/badge/React-19-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -556,8 +557,8 @@ The repository is configured for a static SPA deployment.
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - a restrictive `Permissions-Policy`
 
-The live demo URL will be added to this README and `showcase.json` only after the approved
-deployment is verified.
+The verified production deployment is available at
+[skill-up-showcase.vercel.app](https://skill-up-showcase.vercel.app).
 
 ---
 

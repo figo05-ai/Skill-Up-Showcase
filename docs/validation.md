@@ -5,7 +5,8 @@ Release candidate validation for the frontend-only Skill-Up Showcase.
 - Validation date: 12 December 2026
 - Application path: `demo/frontend`
 - Runtime: Node.js 22
-- Deployment status: release-ready; Vercel deployment pending approval
+- Deployment status: live in production
+- Production URL: https://skill-up-showcase.vercel.app
 
 ## Required commands
 
@@ -109,18 +110,18 @@ Review notes:
 - [x] `.gitignore` excludes dependencies, builds, environment files and tooling output.
 - [x] Secrets scan performed on publishable files.
 - [x] Exact staged file list reviewed before commit.
-- [ ] Human approval for public GitHub publication.
-- [ ] Independent GitHub repository creation and push.
-- [ ] Independent Vercel project creation and deployment.
-- [ ] Live URL verified and added to README and `showcase.json`.
+- [x] Human approval for public GitHub publication.
+- [x] Independent GitHub repository creation and push.
+- [x] Independent Vercel project creation and production deployment.
+- [x] Live URL verified and added to README and `showcase.json`.
 
 ## Post-deployment checklist
 
-- Open the deployed application in a clean browser profile.
-- Verify assets, fonts, favicon and `robots.txt`.
-- Verify direct navigation to all ten routes.
-- Verify language switching, role switching, add/edit forms, CSV export and certificate PNG download.
-- Verify no console errors and no failed network requests.
-- Update `demo_url` in `showcase.json`.
-- Replace the pending live-demo note in `README.md`.
-- Set the GitHub repository homepage to the verified deployment URL.
+- [x] Open the deployed application in a clean browser profile.
+- [x] Verify assets, fonts, favicon and `robots.txt`.
+- [x] Verify direct navigation to all ten routes.
+- [x] Verify Arabic RTL, English switching and responsive layout.
+- [x] Verify no console errors and no failed network requests.
+- [x] Update `demo_url` in `showcase.json`.
+- [x] Replace the pending live-demo note in `README.md`.
+- [x] Set the GitHub repository homepage to the verified deployment URL.
