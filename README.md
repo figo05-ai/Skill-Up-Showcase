@@ -26,7 +26,7 @@ in the browser.
 The product is **Arabic-first** with full RTL layout and a complete English switcher. A deterministic
 synthetic dataset drives every screen, so the demonstration is reproducible without an API, database
 or production service. Interactions are persisted locally with `localStorage`, and a Reset Demo Data
-action restores the original snapshot.
+action restores the original demo snapshot.
 
 The implementation is intended to show interface engineering depth: responsive information
 architecture, a reusable design system, accessible components, calculated metrics, local reporting
@@ -34,10 +34,40 @@ and export workflows, and honest handling of simulated behavior.
 
 ---
 
+## Relationship to the Original Skill-Up Product
+
+> This is an independent interactive showcase of the Skill-Up platform, built with synthetic data and
+> a separate frontend implementation. Its purpose is to demonstrate the product's core workflows and
+> user experience without exposing production infrastructure or customer information.
+
+The original Skill-Up application is a separate company product and is not included in this
+repository. This Showcase is an independently implemented frontend demonstration with its own
+synthetic dataset and browser-side interactions.
+
+- **Independent implementation.** The React/TypeScript application, design system, synthetic data and
+  browser workflows in this repository were built for the Showcase.
+- **Synthetic data only.** All names, organizations, clients, attendance records, tasks and
+  certificates are fictional.
+- **Presentation improvements.** Navigation, visual hierarchy, responsive behavior and component
+  consistency were intentionally redesigned. These changes do not imply that the original business
+  system behaves differently.
+- **Simulated browser workflows.** Role switching, certificate batch progress, notifications and
+  browser persistence are clearly frontend demonstrations. There is no authentication, database,
+  server report generation or background worker.
+- **Not a production replacement.** The Showcase must not be used for real employee, attendance,
+  payroll or client data.
+- **Intentionally scoped.** The Showcase is not a complete reproduction of the company platform; this
+  README documents only the independently implemented Showcase.
+
+Private company materials and detailed internal comparison notes are not part of this repository.
+
+---
+
 ## Gallery
 
 All screenshots were captured from the implemented application with synthetic data. No production
-records, credentials or private source code are shown.
+records, credentials or private source code are shown. Organizations, daily attendance operations,
+the Kanban board and the certificate studio are Showcase workflows.
 
 | Dashboard | Employees |
 | :---: | :---: |
@@ -55,7 +85,8 @@ records, credentials or private source code are shown.
 
 ### Implemented frontend behavior
 
-- A complete, interactive HRMS demonstration across ten modules.
+- An interactive frontend demonstration across ten Showcase modules. It is not a complete
+  reproduction of every production workflow.
 - Arabic RTL and English interfaces with a real language switch.
 - Search, filtering, sorting, pagination and detail drawers over a synthetic dataset.
 - Add/edit flows for employees, organizations, job titles, clients and tasks.
@@ -73,6 +104,9 @@ records, credentials or private source code are shown.
 - No production data, customer records or production infrastructure connection.
 - No server-generated PDF/Excel reports; exports happen locally in the browser.
 - No real security boundary behind the Admin/Viewer simulation.
+- No public landing page or login screen.
+- The Showcase is intentionally scoped and does not include the company's production systems or full
+  operational scope.
 
 The interface intentionally uses realistic language around reports, certificates and activity, but
 every workflow is performed client-side. Nothing here should be presented as a production HR system.
@@ -84,19 +118,20 @@ every workflow is performed client-side. Nothing here should be presented as a p
 - **Arabic-first RTL** with mirrored navigation, charts and logical CSS layout.
 - **English switcher** with complete typed translation catalogue.
 - **Responsive app shell** with desktop sidebar and mobile navigation drawer.
-- **Dashboard** with workforce KPIs, attendance trend, task distribution, department mix,
-  organization overview and recent activity.
+- **Dashboard** with a Showcase analytics layer: workforce KPIs, attendance trend, task distribution,
+  department mix, organization overview and recent activity.
 - **Employee directory** with normalized Arabic search, organization/department/status filters,
   sorting, page-size control, pagination, profile drawer and validated add/edit forms.
-- **Organizations** with operating metrics, contact details, team and client previews, add/edit flows
-  and global workspace filtering.
+- **Organizations (showcase-only)** with operating metrics, contact details, team and client previews,
+  add/edit flows and global workspace filtering.
 - **Job titles** with department/level metadata, standard duties and an employee-coverage modal.
 - **Attendance** with a date strip, daily summary, status filters, pagination, working-hour math and
-  an editable attendance record modal.
+  an editable attendance record modal. This daily operations view is a Showcase workflow.
 - **Task board** with four workflow columns, drag-and-drop plus keyboard/button transitions,
-  priorities, assignee filters, progress, overdue states and a task detail drawer.
-- **Client directory** with contact information, search/filter/sort controls, linked tasks and
-  add/edit forms.
+  priorities, assignee filters, progress, overdue states and a task detail drawer. The board is a
+  Showcase workflow.
+- **Client directory / companies** with contact information, search/filter/sort controls, linked
+  tasks and add/edit forms.
 - **Reports** with attendance, employee performance and task views; custom date ranges; organization
   scope; charts; and CSV downloads.
 - **Certificate studio** with three templates, three certificate types, live preview, PNG download
@@ -108,7 +143,32 @@ every workflow is performed client-side. Nothing here should be presented as a p
 
 ---
 
+## Engineering contribution
+
+The original Skill-Up platform is a separate company product and is outside this repository. No
+original company platform code, data, or systems are included here. This section documents only the
+independently implemented Showcase work.
+
+### Implemented specifically for the Showcase
+
+- Independent React 19 + TypeScript frontend architecture and lazy-loaded route structure.
+- Reusable UI system for forms, tables, dialogs, drawers, charts, filters and responsive navigation.
+- Deterministic synthetic data modeling across organizations, employees, clients, tasks and attendance.
+- Typed state management with localStorage persistence, reset and a single demo-data boundary.
+- Arabic-first RTL and complete English language switching.
+- Responsive enterprise layouts across mobile, tablet and desktop.
+- Local analytics, CSV report export and Canvas-generated certificate PNGs.
+- Browser-side certificate batch simulation.
+- Automated tests, accessibility checks and production build validation.
+
+The Showcase is evidence of independent frontend engineering. It does not document the original
+company platform, which is separate work outside this repository.
+
+---
+
 ## Module status matrix
+
+Status below describes the **Showcase implementation**.
 
 | Module | Status | Actual behavior | Simulated / not included |
 | --- | --- | --- | --- |
@@ -570,6 +630,10 @@ The verified production deployment is available at
 - Admin/Viewer is not a security boundary.
 - Bulk certificate generation is a progress simulation, not a queued job.
 - Client workforce size is an account metric, not a live employee join.
+- Organizations are a demo-only workspace concept.
+- Daily attendance editing and the Kanban board are Showcase workflows.
+- The Showcase is intentionally scoped and does not include the company's production systems or full
+  operational scope.
 - Notifications are derived UI alerts, not a push service.
 - Reports are computed in the browser and may not be suitable for very large datasets.
 - No email, SMS, calendar, biometric, payroll, banking or document-management integrations exist.
@@ -586,8 +650,8 @@ Do not enter real employee, attendance, payroll or client information into this 
 - The showcase has no connection to production infrastructure, databases or customer systems.
 - No credentials, tokens, `.env` files, private API endpoints or production URLs are included.
 - Screenshots were captured from the showcase with synthetic data and reviewed before publication.
-- Original production documentation, screenshots and private reference materials are kept outside
-  this repository and are not part of the public release.
+- Private company documentation, screenshots and reference materials are kept outside this repository
+  and are not part of the public release.
 - No client-specific implementation details or proprietary source excerpts are published.
 - Exports happen locally in the browser; the application sends no data to a server.
 - The Admin/Viewer toggle must not be described as real authentication or authorization.
@@ -608,8 +672,8 @@ Do not enter real employee, attendance, payroll or client information into this 
 ## Repository integration
 
 `showcase.json` provides machine-readable metadata for a portfolio dashboard, including repository
-URL, screenshot paths, technology list, architecture notes and `backend_required: false`. The demo
-URL remains `null` until a verified deployment exists.
+URL, screenshot paths, technology list, architecture notes and `backend_required: false`. The verified
+production URL is included above and in the metadata file.
 
 ---
 
