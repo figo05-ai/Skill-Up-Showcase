@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Skill-Up Showcase is a frontend-only demonstration application.

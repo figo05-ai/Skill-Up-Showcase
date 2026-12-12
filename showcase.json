@@ -1,0 +1,59 @@
+{
+  "id": "skill-up-showcase",
+  "title": "Skill-Up Showcase",
+  "description": "Interactive workforce operations showcase built with React, TypeScript, and Tailwind CSS, featuring synthetic data, reporting workflows, RTL support, and responsive enterprise UI.",
+  "category": "HR & Workforce Management",
+  "technologies": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS 4",
+    "React Router",
+    "Recharts",
+    "Lucide React",
+    "localStorage",
+    "Vitest"
+  ],
+  "project_type": "Frontend-only interactive showcase",
+  "repository_url": "https://github.com/figo05-ai/Skill-Up-Showcase",
+  "demo_url": null,
+  "screenshots": [
+    "assets/screenshots/01-dashboard.png",
+    "assets/screenshots/02-employees.png",
+    "assets/screenshots/03-organizations.png",
+    "assets/screenshots/04-attendance.png",
+    "assets/screenshots/05-tasks.png",
+    "assets/screenshots/06-reports.png",
+    "assets/screenshots/07-certificates.png",
+    "assets/screenshots/08-mobile-responsive.png"
+  ],
+  "features": [
+    "Arabic-first RTL interface with complete English language switcher",
+    "Executive dashboard with workforce KPIs, attendance trends and task distribution",
+    "Employee directory with Arabic-normalized search, filters, sorting and pagination",
+    "Organization and job-title management with operating metrics",
+    "Daily attendance with working-hour calculations and editable records",
+    "Four-column task board with drag-and-drop and accessible status transitions",
+    "Client directory with linked task activity",
+    "Date-range reports with charts and browser-side CSV export",
+    "Certificate studio with live preview, PNG download and simulated batch progress",
+    "Admin/viewer UI role simulation",
+    "Deterministic synthetic dataset with localStorage persistence and reset",
+    "Responsive layouts verified from mobile through desktop"
+  ],
+  "architecture": {
+    "type": "Single-page application",
+    "runtime": "Browser-only",
+    "state": "React Context with typed actions",
+    "persistence": "localStorage with debounced writes and deterministic reset",
+    "routing": "React Router with lazy-loaded feature routes",
+    "styling": "Tailwind CSS 4 with design tokens and logical RTL utilities",
+    "data_source": "Deterministic synthetic TypeScript seed",
+    "exports": "Local CSV Blob downloads and Canvas-generated certificate PNGs",
+    "backend_required": false,
+    "authentication": "Not implemented; admin/viewer is a UI simulation only",
+    "server_jobs": "Not implemented; certificate generation progress is a browser simulation"
+  },
+  "status": "release-ready",
+  "backend_required": false
+}
