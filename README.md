@@ -1,580 +1,378 @@
-# Skill-Up Showcase
+# Skill-Up — Production Product Showcase
 
-**An Arabic-first, frontend-only workforce operations showcase.**
-React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router · Recharts
+**Skill-Up is a real production workforce-management platform built for business operations.**
+This repository presents a public interactive demonstration of selected Skill-Up workflows using a
+separate frontend implementation and synthetic data. It also documents a sanitized, high-level
+engineering view of the production system.
 
-> **Live demo:** [skill-up-showcase.vercel.app](https://skill-up-showcase.vercel.app)
->
-> Production build verified. Frontend-only; no backend is required.
+> **Production application:** [skillup01.com](https://skillup01.com)<br/>
+> **Interactive showcase:** [skill-up-showcase.vercel.app](https://skill-up-showcase.vercel.app)<br/>
+> **Public repository:** [github.com/figo05-ai/Skill-Up-Showcase](https://github.com/figo05-ai/Skill-Up-Showcase)
 
-[![React](https://img.shields.io/badge/React-19-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev)
-[![Tests](https://img.shields.io/badge/Tests-42_passed-brightgreen)](https://vitest.dev)
-[![Backend](https://img.shields.io/badge/Backend-not_required-0A8F5C)](#what-this-is-and-is-not)
-
----
-
-## Overview
-
-Skill-Up Showcase is an independent frontend demonstration of an enterprise HRMS interface. It
-combines a dense operational dashboard with employee and organization management, daily attendance,
-a task board, client accounts, analytics, certificate generation and settings — all running locally
-in the browser.
-
-The product is **Arabic-first** with full RTL layout and a complete English switcher. A deterministic
-synthetic dataset drives every screen, so the demonstration is reproducible without an API, database
-or production service. Interactions are persisted locally with `localStorage`, and a Reset Demo Data
-action restores the original demo snapshot.
-
-The implementation is intended to show interface engineering depth: responsive information
-architecture, a reusable design system, accessible components, calculated metrics, local reporting
-and export workflows, and honest handling of simulated behavior.
+[![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Tests](https://img.shields.io/badge/Showcase_tests-42_passed-brightgreen)](demo/frontend)
+[![Backend](https://img.shields.io/badge/Production_backend-private-0A8F5C)](#2-production-product-vs-public-showcase)
 
 ---
 
-## Relationship to the Original Skill-Up Product
+## 1. Project introduction
 
-> This is an independent interactive showcase of the Skill-Up platform, built with synthetic data and
-> a separate frontend implementation. Its purpose is to demonstrate the product's core workflows and
-> user experience without exposing production infrastructure or customer information.
+Skill-Up supports employee and organization management, attendance, tasks, client accounts, reporting,
+and certificate generation. The production platform is a Laravel API with a React single-page
+application, a relational database, Sanctum authentication, role-based access, queued report and
+certificate jobs, and private file storage.
 
-The original Skill-Up application is a separate company product and is not included in this
-repository. This Showcase is an independently implemented frontend demonstration with its own
-synthetic dataset and browser-side interactions.
+This repository is **not** the production source. It contains:
 
-- **Independent implementation.** The React/TypeScript application, design system, synthetic data and
-  browser workflows in this repository were built for the Showcase.
-- **Synthetic data only.** All names, organizations, clients, attendance records, tasks and
-  certificates are fictional.
-- **Presentation improvements.** Navigation, visual hierarchy, responsive behavior and component
-  consistency were intentionally redesigned. These changes do not imply that the original business
-  system behaves differently.
-- **Simulated browser workflows.** Role switching, certificate batch progress, notifications and
-  browser persistence are clearly frontend demonstrations. There is no authentication, database,
-  server report generation or background worker.
-- **Not a production replacement.** The Showcase must not be used for real employee, attendance,
-  payroll or client data.
-- **Intentionally scoped.** The Showcase is not a complete reproduction of the company platform; this
-  README documents only the independently implemented Showcase.
+1. an independent React/TypeScript showcase with deterministic synthetic data;
+2. public documentation of the production architecture, backend, API, database, authentication,
+   authorization, business logic, and queue processing at a sanitized engineering level.
 
-Private company materials and detailed internal comparison notes are not part of this repository.
+The production architecture is documented from read-only source inspection. The repository does not
+claim ownership of the company's entire product or include any production code.
 
----
+## 2. Production product vs public showcase
 
-## Gallery
+| Dimension | Original production system | Public showcase |
+|---|---|---|
+| Purpose | Real company workforce-management product | Public product demonstration |
+| Source code | Private | Public independent implementation |
+| Backend | Laravel 13 API | None |
+| Frontend | React 19 SPA served by Laravel | Separate React 19 + TypeScript SPA |
+| Database | MySQL (production) | Synthetic data + localStorage |
+| Authentication | Sanctum token authentication | No authentication |
+| Authorization | Middleware + service scoping, as verified | Admin/Viewer UI simulation only |
+| Integrations | PDF/Excel, private storage, queue | Browser CSV/Canvas exports only |
+| Deployment | Laravel host + queue/cron | Vercel static SPA |
 
-All screenshots were captured from the implemented application with synthetic data. No production
-records, credentials or private source code are shown. Organizations, daily attendance operations,
-the Kanban board and the certificate studio are Showcase workflows.
-
-| Dashboard | Employees |
-| :---: | :---: |
-| <img src="assets/screenshots/01-dashboard.png" alt="Arabic HRMS dashboard with KPI cards, attendance trend and task distribution" width="720" /> | <img src="assets/screenshots/02-employees.png" alt="Employee directory with search, filters, pagination and profile actions" width="720" /> |
-| **Organizations** | **Attendance** |
-| <img src="assets/screenshots/03-organizations.png" alt="Organization cards with operating metrics and workspace filters" width="720" /> | <img src="assets/screenshots/04-attendance.png" alt="Daily attendance table with status filters, date strip and calculated hours" width="720" /> |
-| **Task Board** | **Reports & Analytics** |
-| <img src="assets/screenshots/05-tasks.png" alt="Four-column Kanban task board with priorities, progress and overdue states" width="720" /> | <img src="assets/screenshots/06-reports.png" alt="Attendance analytics with date range, KPI cards and charts" width="720" /> |
-| **Certificates** | **Mobile Responsive Interface** |
-| <img src="assets/screenshots/07-certificates.png" alt="Certificate studio with live Arabic certificate preview and employee selection" width="720" /> | <img src="assets/screenshots/08-mobile-responsive.png" alt="Mobile dashboard layout with RTL navigation and stacked KPI cards" width="260" /> |
-
----
-
-## What this is and is not
-
-### Implemented frontend behavior
-
-- An interactive frontend demonstration across ten Showcase modules. It is not a complete
-  reproduction of every production workflow.
-- Arabic RTL and English interfaces with a real language switch.
-- Search, filtering, sorting, pagination and detail drawers over a synthetic dataset.
-- Add/edit flows for employees, organizations, job titles, clients and tasks.
-- Attendance editing with automatic working-hour calculation and validation.
-- Task status transitions through drag-and-drop and accessible movement buttons.
-- Date-range analytics, Recharts visualizations and browser-side CSV export.
-- Certificate selection, preview, PNG generation and a simulated bulk-generation workflow.
-- localStorage persistence, deterministic reset, role-based UI restrictions, accessible feedback.
-
-### Explicitly not implemented
-
-- No backend, API server, database, ORM, migrations or server-side persistence.
-- No real authentication, sessions, tokens, server-side authorization or tenant isolation.
-- No asynchronous queue, worker, scheduled job, email, SMS or notification service.
-- No production data, customer records or production infrastructure connection.
-- No server-generated PDF/Excel reports; exports happen locally in the browser.
-- No real security boundary behind the Admin/Viewer simulation.
-- No public landing page or login screen.
-- The Showcase is intentionally scoped and does not include the company's production systems or full
-  operational scope.
-
-The interface intentionally uses realistic language around reports, certificates and activity, but
-every workflow is performed client-side. Nothing here should be presented as a production HR system.
-
----
-
-## Feature highlights
-
-- **Arabic-first RTL** with mirrored navigation, charts and logical CSS layout.
-- **English switcher** with complete typed translation catalogue.
-- **Responsive app shell** with desktop sidebar and mobile navigation drawer.
-- **Dashboard** with a Showcase analytics layer: workforce KPIs, attendance trend, task distribution,
-  department mix, organization overview and recent activity.
-- **Employee directory** with normalized Arabic search, organization/department/status filters,
-  sorting, page-size control, pagination, profile drawer and validated add/edit forms.
-- **Organizations (showcase-only)** with operating metrics, contact details, team and client previews,
-  add/edit flows and global workspace filtering.
-- **Job titles** with department/level metadata, standard duties and an employee-coverage modal.
-- **Attendance** with a date strip, daily summary, status filters, pagination, working-hour math and
-  an editable attendance record modal. This daily operations view is a Showcase workflow.
-- **Task board** with four workflow columns, drag-and-drop plus keyboard/button transitions,
-  priorities, assignee filters, progress, overdue states and a task detail drawer. The board is a
-  Showcase workflow.
-- **Client directory / companies** with contact information, search/filter/sort controls, linked
-  tasks and add/edit forms.
-- **Reports** with attendance, employee performance and task views; custom date ranges; organization
-  scope; charts; and CSV downloads.
-- **Certificate studio** with three templates, three certificate types, live preview, PNG download
-  and browser-side simulated batch progress.
-- **Settings** with language, role simulation, workspace scope, demo banner, reduced-motion
-  preference, data summary and reset confirmation.
-- **Accessible interaction system**: focus-trapped modals/drawers, skip link, visible focus states,
-  semantic tables, labelled controls, reduced-motion handling and live toast feedback.
-
----
-
-## Engineering contribution
-
-The original Skill-Up platform is a separate company product and is outside this repository. No
-original company platform code, data, or systems are included here. This section documents only the
-independently implemented Showcase work.
-
-### Implemented specifically for the Showcase
-
-- Independent React 19 + TypeScript frontend architecture and lazy-loaded route structure.
-- Reusable UI system for forms, tables, dialogs, drawers, charts, filters and responsive navigation.
-- Deterministic synthetic data modeling across organizations, employees, clients, tasks and attendance.
-- Typed state management with localStorage persistence, reset and a single demo-data boundary.
-- Arabic-first RTL and complete English language switching.
-- Responsive enterprise layouts across mobile, tablet and desktop.
-- Local analytics, CSV report export and Canvas-generated certificate PNGs.
-- Browser-side certificate batch simulation.
-- Automated tests, accessibility checks and production build validation.
-
-The Showcase is evidence of independent frontend engineering. It does not document the original
-company platform, which is separate work outside this repository.
-
----
-
-## Module status matrix
-
-Status below describes the **Showcase implementation**.
-
-| Module | Status | Actual behavior | Simulated / not included |
-| --- | --- | --- | --- |
-| Dashboard | Implemented | KPIs, attendance trend, task donut, department bars, organization cards, activity feed, scope filtering | No real-time updates or server aggregation |
-| Employees | Implemented | Search, filters, sort, pagination, profile drawer, add/edit, validation | No server-side validation, no deletion |
-| Organizations | Implemented | Organization metrics, details, add/edit, workspace scope | No real tenant isolation |
-| Job Titles | Implemented | Catalogue, duties, employee coverage, add/edit | No deletion |
-| Attendance | Implemented | Daily table, date selection, status filters, stats, calculated hours, edit modal | No biometric device, payroll or server timesheet |
-| Tasks | Implemented | Kanban board, drag-and-drop, transitions, assignment, priority filters, progress, details | No notifications, automation or background processing |
-| Clients | Implemented | Directory, filters, detail drawer, linked tasks, add/edit | Workforce size is a synthetic account metric |
-| Reports & Analytics | Implemented | Date range, org scope, attendance/performance/task analytics, CSV | No PDF/Excel server generation, no warehouse |
-| Certificates | Implemented | Selection, templates, live preview, PNG, simulated bulk progress and session log | No background job or server-rendered documents |
-| Settings | Implemented | Language, role simulation, workspace, banner, motion, reset, data summary | Role is UI simulation only |
-
----
-
-## Technology stack
-
-| Layer | Technology |
-| --- | --- |
-| UI runtime | React 19 |
-| Language | TypeScript 5.9 |
-| Build tool | Vite 7 |
-| Styling | Tailwind CSS 4 + local design tokens |
-| Routing | React Router 7 (lazy routes) |
-| Icons | Lucide React |
-| Charts | Recharts 3 |
-| Fonts | Tajawal (Arabic), Inter Variable (Latin), self-hosted through Fontsource |
-| State | React Context + typed actions |
-| Persistence | Browser localStorage |
-| Testing | Vitest + Testing Library + jsdom |
-| Quality | ESLint, strict TypeScript project build |
-| Deployment | Vercel static SPA |
-
-No backend runtime, API client or fake server layer is included.
-
----
-
-## Frontend architecture
+The showcase is not a replica, not a production replacement, and not connected to the production
+system. See [Demo Boundaries](docs/demo-boundaries.md).
 
 ```mermaid
 flowchart LR
-    subgraph Browser["Browser"]
-        SPA["React 19 SPA"]
-        Router["React Router 7<br/>lazy-loaded routes"]
-        Shell["App Shell<br/>Sidebar · Topbar · banners"]
-        Features["Feature modules<br/>Dashboard · Employees · Attendance<br/>Tasks · Clients · Reports · Certificates"]
-        UI["Reusable UI system<br/>buttons · forms · tables · modals · drawers"]
-        State["DemoContext<br/>typed actions + preferences"]
-        Calc["Pure selectors and calculations"]
-        Charts["Recharts visualizations"]
-        Export["Local exports<br/>CSV Blob · Canvas PNG"]
-        Storage[("localStorage<br/>skillup.showcase.demo.v1")]
+    subgraph Prod["Production system (private)"]
+        PUser[Users] --> PFE["React SPA"]
+        PFE --> PAPI["Laravel API"]
+        PAPI --> PDB[("Production database")]
+        PAPI --> PQueue["Queue / workers"]
+        PQueue --> PStorage[("Private storage")]
     end
 
-    SPA --> Router
-    Router --> Shell
-    Shell --> Features
-    Features --> UI
-    Features --> Calc
-    Features --> Charts
-    Features --> Export
-    Features --> State
-    State <--> Storage
+    subgraph Demo["Public showcase (this repository)"]
+        SUser[Visitors] --> SFE["React + TypeScript SPA"]
+        SFE --> SDemo["DemoContext"]
+        SDemo <--> SLocal[("localStorage<br/>synthetic data")]
+    end
+
+    Prod -. "no shared source, data, auth or infrastructure" .- Demo
 ```
 
-### Data flow
+## 3. Project links
+
+| Resource | Link |
+|---|---|
+| Production application | <https://skillup01.com> |
+| Interactive showcase | <https://skill-up-showcase.vercel.app> |
+| Public repository | <https://github.com/figo05-ai/Skill-Up-Showcase> |
+| Production source | Private; not included |
+
+The production URL was verified over HTTPS (HTTP 200, Skill-Up page title). Internal, administrative,
+and infrastructure URLs are intentionally omitted.
+
+## 4. Full-stack system architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["Browser"]
+        SPA["React 19 SPA<br/>Vite build"]
+        Store[("localStorage<br/>token + cached user")]
+    end
+
+    subgraph Laravel["Laravel 13 application"]
+        Web["Blade SPA shell"]
+        API["JSON API /api"]
+        Auth["Sanctum + role middleware"]
+        Requests["Form Requests"]
+        Controllers["Controllers"]
+        Services["Service layer"]
+        Models["Eloquent models"]
+        Observers["Observers"]
+    end
+
+    subgraph Data["Data and async"]
+        DB[("MySQL production<br/>SQLite testing only")]
+        Queue[("Redis + Laravel Horizon<br/>production queue")]
+        Worker["Workers / scheduler"]
+        Files[("Private storage<br/>reports + certificate artifacts")]
+    end
+
+    SPA <--> Store
+    SPA -->|same-origin /api| API
+    Web --> SPA
+    API --> Auth --> Requests --> Controllers --> Services --> Models --> DB
+    Models --> Observers
+    Observers --> DB
+    Observers -->|dispatch| Queue
+    Services -->|dispatch| Queue
+    Queue --> Worker
+    Worker --> Files
+    Worker --> DB
+    Controllers --> SPA
+```
+
+Full detail: [Production Architecture](docs/PRODUCTION-ARCHITECTURE.md).
+
+## 5. Backend architecture
+
+The production backend is a conventional Laravel monolith with thin controllers, Form Request
+validation, service interfaces bound in the container, Eloquent models, model observers, API
+Resources, and a shared response envelope. It does not use a repository pattern, domain events, or
+domain Policies in the inspected code.
+
+- Laravel 13.24.0, PHP `^8.3`
+- Sanctum 4.3.3, Horizon 5.48.3
+- mPDF with DomPDF fallback; maatwebsite/excel + PhpSpreadsheet
+- Controllers → services → models → database; observers add audit logs and report dispatch
+- Centralized JSON error handling for API requests
+
+Full detail: [Backend Architecture](docs/BACKEND-ARCHITECTURE.md).
+
+## 6. Frontend architecture
+
+Two separate frontends exist:
+
+| | Production | Public showcase |
+|---|---|---|
+| Framework | React 19.2.8 SPA | React 19 + TypeScript 5.9 |
+| Build | Vite 8.2.0 + Laravel plugin | Vite 7 |
+| Routing | React Router 7.18.2 | React Router 7 with lazy routes |
+| API | Axios to same-origin `/api` | None |
+| State | AuthContext, LanguageContext, page state | DemoContext + typed actions |
+| Persistence | localStorage token/user | localStorage demo snapshot |
+| UI | Tailwind CSS 4, RTL | Tailwind CSS 4, RTL |
+
+The production SPA is served by a Blade shell and uses a token guard. The showcase is an independent
+implementation with synthetic data and no backend.
+
+Full detail: [Frontend Architecture](docs/FRONTEND-ARCHITECTURE.md) and
+[Showcase Architecture](docs/architecture.md).
+
+## 7. RESTful API design
+
+- Resource-oriented JSON API under `/api`.
+- Sanctum Bearer tokens; `role:admin` for administrative operations.
+- Form Request validation before controllers.
+- `{ status, message, data }` success/error envelope.
+- API Resources convert snake_case attributes to the camelCase frontend contract.
+- Filters exist for attendance/tasks dates and user type; system logs are paginated.
+- No API versioning or OpenAPI specification was found.
+
+Sanitized examples and lifecycle: [API Design](docs/API-DESIGN.md).
+
+## 8. Database architecture
+
+Production uses **MySQL**. SQLite is used exclusively for local development and automated tests.
+Core entities are users/employees, clients, tasks, attendances, job titles, system logs, Sanctum
+tokens, queue/cache/session tables, and Telescope tables.
+
+Relationships include client → employees, employee → attendance, employee → assigned/created tasks,
+and employee → system logs. Job titles are a standalone catalogue; users store a job-title string.
+
+Sanitized ER diagram and integrity notes: [Database Architecture](docs/DATABASE-ARCHITECTURE.md).
+
+## 9. Authentication and authorization
+
+- Login validates email/password, checks `allow_login`, and issues a Sanctum token.
+- The SPA stores the token in `localStorage` and attaches it as a Bearer header.
+- `auth:sanctum` protects the main API group; `role:admin` protects user, log, and certificate routes.
+- Staff attendance and task listings are scoped in services.
+- Certificate operations use per-user private storage and signed download links.
+- Frontend token/role checks are UI conveniences, not the server boundary.
+
+Full detail: [Authentication](docs/AUTHENTICATION.md) and [Authorization](docs/AUTHORIZATION.md).
+
+## 10. Business logic
+
+Confirmed workflows include:
+
+- employee create/update with validation, normalization, audit logging, and report refresh;
+- attendance recording, range seeding/deletion, staff scoping, and report refresh;
+- task assignment, status/progress updates, staff scoping, and audit logging;
+- client CRUD with audit logging;
+- report generation (PDF/XLSX) synchronously and through queued pre-generation;
+- certificate spreadsheet inspection, batched PDF generation, ZIP delivery, signed links, cleanup;
+- observer-driven system logs for user, client, task, and attendance changes.
+
+Workflow sequences and boundaries: [Business Logic](docs/BUSINESS-LOGIC.md).
+
+## 11. Queue and background processing
+
+- Production background processing uses **Redis-backed queues and Laravel Horizon**.
+- `GenerateCompanyReportsJob`: unique per client/year/month, 600s timeout.
+- `GenerateCertificatesJob`: 1800s timeout, one try, batch chaining, lock protection, ZIP creation.
+- Observers dispatch report refresh jobs; certificate service dispatches generation jobs.
+- Scheduled cleanup and certificate queue draining are configured.
+- Report downloads are synchronous; report pre-generation and certificate batches are asynchronous.
+- Worker counts and infrastructure topology are intentionally not documented.
+
+Full detail: [Queue Processing](docs/QUEUE-PROCESSING.md).
+
+## 12. Public showcase features
+
+The showcase is an independent React/TypeScript SPA with ten modules and synthetic data.
+
+| Module | Showcase behavior |
+|---|---|
+| Dashboard | Workforce KPIs, attendance trend, task distribution, organization overview |
+| Employees | Search, filters, sort, pagination, profile drawer, add/edit, validation |
+| Organizations | Metrics, contact details, team/client previews, add/edit, workspace scope |
+| Job Titles | Catalogue, duties, employee coverage, add/edit |
+| Attendance | Daily table, date strip, status filters, working-hour math, edit modal |
+| Tasks | Four-column board, drag-and-drop, keyboard transitions, priorities, details |
+| Clients | Directory, filters, linked tasks, detail drawer, add/edit |
+| Reports | Date/org scoping, attendance/performance/task analytics, CSV download |
+| Certificates | Templates, live preview, Canvas PNG, simulated bulk progress |
+| Settings | Language, Admin/Viewer simulation, workspace, motion, reset |
+
+### Showcase module status
+
+| Module | Status | Boundary |
+|---|---|---|
+| Dashboard | Implemented | Browser-derived KPIs; no server aggregation |
+| Employees | Implemented | Local add/edit/search/filter; no server validation |
+| Organizations | Implemented | Showcase-only workspace concept; no tenant isolation |
+| Job Titles | Implemented | Local catalogue and coverage; no deletion |
+| Attendance | Implemented | Local records and hour math; no biometric/payroll integration |
+| Tasks | Implemented | Local Kanban and transitions; no notifications/automation |
+| Clients | Implemented | Local directory and linked tasks; synthetic workforce size |
+| Reports | Implemented | Browser analytics + CSV; no PDF/Excel server generation |
+| Certificates | Implemented | Canvas PNG + simulated batch progress; no queue/email |
+| Settings | Implemented | Language/role/workspace preferences; role is UI-only |
+
+### Showcase workflows and boundaries
+
+- **Reports:** date-range and organization scoping, KPI cards/charts, and browser-side CSV download with Arabic headers; no server PDF/Excel generation.
+- **Certificates:** three templates and types, live preview, Canvas PNG download, and a simulated bulk-progress flow; no queue, email, or server renderer.
+- **Roles:** Admin/Viewer changes available controls only; it is not authentication, authorization, or tenant isolation.
+- **Localization:** Arabic-first RTL with an English switch, logical CSS direction handling, and self-hosted Tajawal/Inter fonts.
+- **Persistence:** one deterministic `DemoContext` snapshot in `localStorage`, with debounced writes and a reset action.
+
+### Showcase limitations
+
+- Fixed synthetic snapshot dated 10 December 2026; not live company data.
+- State is browser-local; clearing site data removes edits.
+- No backend, authentication, server-side authorization, database, or audit persistence.
+- Admin/Viewer is not a security boundary.
+- Exports and certificate generation happen in the browser.
+- The showcase is intentionally scoped and is not a production replacement.
+
+The full status matrix is in [Demo Boundaries](docs/demo-boundaries.md).
+
+## 13. Showcase architecture
+
+```mermaid
+flowchart LR
+    Browser --> Router["React Router 7<br/>lazy routes"]
+    Router --> Shell["App shell<br/>sidebar + topbar"]
+    Shell --> Pages["10 feature modules"]
+    Pages --> UI["Shared UI primitives"]
+    Pages --> Calc["Pure selectors / calculations"]
+    Pages --> Export["CSV Blob / Canvas PNG"]
+    Pages --> Context["DemoContext<br/>typed actions"]
+    Context <--> Storage[("localStorage<br/>skillup.showcase.demo.v1")]
+```
+
+- React 19, TypeScript 5.9, Vite 7, Tailwind CSS 4, React Router 7, Recharts, Lucide.
+- Deterministic synthetic seed: 2 organizations, 40 employees, 10 job titles, 8 clients, 48 tasks,
+  over 2,000 attendance records (validated by the seed test).
+- No API, database, authentication, or server-side persistence.
+- Arabic-first RTL with an English switch; responsive checks from 390 to 1440 px.
+- Browser-only CSV/Canvas exports; certificate batch progress is simulated.
+
+Full detail: [Showcase Frontend Architecture](docs/architecture.md).
+
+## 14. Data flow
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User as Admin or Viewer
     participant UI as Feature UI
-    participant Actions as Typed demo actions
-    participant State as DemoContext state
-    participant Storage as localStorage
+    participant Actions as Typed actions
+    participant State as DemoContext
+    participant LS as localStorage
     participant Export as CSV / Canvas
 
-    User->>UI: search, filter, create, edit or transition
+    User->>UI: search, filter, create, edit, transition
     UI->>Actions: validated local action
     Actions->>State: immutable state update
-    State-->>UI: re-render + derived calculations
-    State-->>Storage: debounced persistence
-    Storage-->>State: hydrate on reload
+    State-->>UI: re-render + derived metrics
+    State-->>LS: debounced persistence
+    LS-->>State: hydrate on reload
     User->>UI: request report or certificate
-    UI->>Export: generate Blob / canvas PNG
+    UI->>Export: generate Blob / PNG
     Export-->>User: browser download
 ```
 
-### Route map
+The showcase has no network data path. Production data flow is documented in
+[Business Logic](docs/BUSINESS-LOGIC.md) and [API Design](docs/API-DESIGN.md).
 
-| Route | Module |
-| --- | --- |
-| `/` | Dashboard |
-| `/employees` | Employees |
-| `/organizations` | Organizations |
-| `/job-titles` | Job Titles |
-| `/attendance` | Attendance |
-| `/tasks` | Tasks |
-| `/clients` | Clients |
-| `/reports` | Reports & Analytics |
-| `/certificates` | Certificates |
-| `/settings` | Settings |
-
-Routes are code-split through `React.lazy` and wrapped in a shared app shell with a suspense fallback.
-
----
-
-## Component hierarchy
-
-```text
-App
-├── ErrorBoundary
-├── DemoProvider
-│   └── ToastProvider
-│       └── BrowserRouter
-│           └── AppShell
-│               ├── Sidebar
-│               │   └── NavLink sections
-│               ├── Topbar
-│               │   ├── Workspace popover
-│               │   ├── Language switch
-│               │   ├── Role popover
-│               │   ├── Notifications popover
-│               │   └── Account popover
-│               ├── Demo banner
-│               ├── Viewer banner
-│               ├── Suspense
-│               │   └── lazy page
-│               │       ├── PageHeader
-│               │       ├── StatCard / SectionCard / DataTable
-│               │       ├── feature forms and drawers
-│               │       └── chart components
-│               └── Footer
-└── shared UI primitives
-    ├── Button, Badge, Avatar, Card, Progress
-    ├── Input, Select, Textarea, SearchInput, Toggle
-    ├── Modal, Drawer, ConfirmDialog
-    └── Pagination, EmptyState, SegmentedControl
-```
-
-### Repository layout
-
-```text
-Skill-Up-Showcase/
-├── demo/frontend/
-│   ├── public/                     # favicon + robots.txt
-│   ├── src/
-│   │   ├── app/                    # routes, shell composition, error boundary
-│   │   ├── components/             # layout, shared and UI primitives
-│   │   ├── contexts/               # demo state, actions and toasts
-│   │   ├── data/                   # deterministic synthetic seed
-│   │   ├── features/               # ten feature modules
-│   │   ├── hooks/                  # scope, role and popover hooks
-│   │   ├── i18n/                   # typed Arabic/English catalogue
-│   │   ├── pages/                  # thin lazy-route wrappers
-│   │   ├── services/               # localStorage boundary
-│   │   ├── types/                  # domain types
-│   │   └── utils/                  # dates, attendance math, CSV, PNG
-│   ├── vercel.json                 # SPA rewrite + static security headers
-│   └── package.json
-├── assets/screenshots/             # eight fresh showcase captures
-├── docs/                           # public architecture, boundaries and validation
-├── showcase.json                   # dashboard integration metadata
-├── README.md
-└── .gitignore
-```
-
----
-
-## State management and localStorage strategy
-
-`DemoContext` is the single authoritative state boundary.
-
-```ts
-interface DemoState {
-  version: number;
-  seededAt: string;
-  organizations: Organization[];
-  jobTitles: JobTitle[];
-  employees: Employee[];
-  attendance: AttendanceRecord[];
-  tasks: Task[];
-  clients: Client[];
-  activities: ActivityEvent[];
-  certificates: CertificateLog[];
-  preferences: {
-    language: 'ar' | 'en';
-    role: 'admin' | 'viewer';
-    activeOrganizationId: 'all' | string;
-    showDemoBanner: boolean;
-    reduceMotion: boolean;
-  };
-}
-```
-
-### Strategy
-
-1. **Single source of truth.** All modules read from the same demo state; there is no per-page
-   duplication of employee, task or attendance data.
-2. **Typed mutations.** Components call explicit actions (`addEmployee`, `updateAttendance`,
-   `updateTask`, `addCertificateLog`, etc.) instead of mutating state directly.
-3. **Derived data, not stored summaries.** KPIs, reports, attendance rates and department
-   distributions are calculated with pure functions. This keeps data consistent after edits.
-4. **Debounced persistence.** State is written to localStorage after a short debounce to avoid
-   excessive writes during typing and multi-step interactions.
-5. **Safe hydration.** Missing, malformed or version-mismatched stored data falls back to the seed.
-   Preferences are merged with defaults.
-6. **Deterministic reset.** Reset clears the storage key, regenerates the seed and restores the
-   Arabic/admin/all-organizations defaults.
-7. **Scope is preference, not data duplication.** Workspace filtering is applied through selectors
-   across employees, attendance, tasks, clients and reports.
-
-| Storage detail | Value |
-| --- | --- |
-| Key | `skillup.showcase.demo.v1` |
-| Version | `1` |
-| Approximate seed size | ~525 KB |
-| Persistence | browser-local, debounced |
-| Reset | confirmation dialog → clear + reseed |
-| Privacy | no data leaves the browser |
-
----
-
-## Synthetic dataset design
-
-The dataset is generated deterministically from a fixed PRNG seed and a fixed snapshot date:
-**10 December 2026**. It is intentionally synthetic and reproducible.
-
-| Entity | Volume | Design notes |
-| --- | --- | --- |
-| Organizations | 2 | Different industries, cities and managers |
-| Employees | 40 | Bilingual names, departments, titles, statuses and contract targets |
-| Job titles | 10 | Department, level and standard duty templates |
-| Clients | 8 | Fictional accounts, contacts, registrations and workforce sizes |
-| Tasks | 48 | Status, priority, assignee, client and due-date distribution |
-| Attendance | 2,774 records | Sunday–Thursday only; present, late, remote, leave and absent |
-| Certificate logs | 1 seeded | Demonstrates session history |
-| Activity events | 8 seeded | Dashboard activity feed |
-
-Key rules:
-
-- Every record has bilingual Arabic/English fields where it is user-facing.
-- Friday and Saturday are treated as the regional weekend.
-- Working hours are calculated from check-in/check-out and validated before save.
-- Inactive employees do not receive seeded attendance records.
-- Task assignees and organizations are always valid; optional client links belong to the same
-  organization.
-- Arabic search normalizes common orthographic variants (for example Teh Marbuta and diacritics).
-- All names, IDs, phone numbers, emails and commercial registrations are fictional. Email addresses
-  use `.example` domains.
-
-The deterministic seed is covered by automated integrity tests.
-
----
-
-## Role simulation
-
-The topbar and Settings include an **Admin / Viewer** switcher.
-
-| Role | UI behavior |
-| --- | --- |
-| Admin | Add/edit actions and bulk certificate simulation are available |
-| Viewer | Read-only banner, no add/edit controls, disabled management actions, no bulk generation |
-
-The preference is stored locally and can be switched at any time.
-
-> **This is UI-level role simulation only.** It does not authenticate a user, enforce authorization,
-> isolate tenants or protect data. It exists to demonstrate conditional interface behavior in a
-> frontend showcase.
-
----
-
-## Reporting workflow
-
-```mermaid
-flowchart TD
-    A[Select date range + organization scope] --> B[Filter synthetic attendance and tasks]
-    B --> C[Calculate rates, hours, completion and overdue states]
-    C --> D[Render KPI cards, charts and tables]
-    C --> E[Build CSV rows]
-    E --> F[Blob download in browser]
-```
-
-- The date range defaults to the 30 days ending at the demo snapshot.
-- Attendance analytics include daily rates, status mix, average hours, late counts and absences.
-- Performance combines attendance rate with task completion.
-- Task reporting includes status/priority distribution and overdue items.
-- CSV exports are generated locally with Arabic values preserved and a UTF-8 BOM.
-- No report is rendered or stored on a server.
-
----
-
-## Certificate workflow
-
-```mermaid
-flowchart LR
-    A[Select employees] --> B[Choose template + type + issue date]
-    B --> C[Live DOM certificate preview]
-    C --> D[Generate PNG with Canvas]
-    D --> E[Browser download]
-    C --> F[Simulated bulk progress]
-    F --> G[Ready list with individual downloads]
-    G --> H[Session log in demo state]
-```
-
-- Three templates: classic, modern, minimal.
-- Three certificate types: appreciation, training completion, employee of the month.
-- The live preview and downloaded PNG use the same content model.
-- Bulk generation is explicitly labelled as a **browser-side simulation**; progress advances locally.
-- There is no queue, worker, server renderer or email delivery.
-
----
-
-## Internationalization and RTL
-
-- Arabic is the default language; `document.documentElement.lang` and `dir` update from persisted
-  preferences.
-- The translation catalogue is typed and key-complete; a test asserts Arabic/English key parity.
-- UI copy, validation messages, empty states, statuses, chart labels, certificate content and export
-  headers are translated.
-- Directional layout uses logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline`,
-  `start`/`end`) rather than hard-coded left/right positioning.
-- Charts mirror time-series axes where appropriate and use Arabic-aware labels.
-- Arabic typography uses Tajawal with adjusted line height and zero letter-spacing; Latin text uses
-  Inter.
-- Mixed-direction content such as emails and phone numbers is explicitly marked `dir="ltr"`.
-- Mobile navigation and modals respect reading direction and keyboard interaction.
-
----
-
-## Responsive design
-
-- Tested at **390px**, **768px**, **1024px**, **1440px** and mobile DPR conditions.
-- No horizontal page overflow on any of the ten routes at 390px or 1440px.
-- Desktop: fixed RTL sidebar, dense tables, four-column task board at large widths.
-- Tablet: two-column statistics and controls; board columns reflow.
-- Mobile: drawer navigation, stacked KPI cards, scrollable tables contained inside cards, and
-  touch-friendly actions.
-- Modal and drawer focus management includes focus trapping, Escape handling and focus restoration.
-- `prefers-reduced-motion` and an explicit demo setting reduce transitions and chart animation.
-
----
-
-## Engineering decisions and trade-offs
+## 15. Engineering decisions
 
 | Decision | Why | Trade-off |
-| --- | --- | --- |
-| Deterministic seed instead of fake API | Honest frontend-only architecture; reproducible screenshots and tests | No multi-user or server-driven behavior |
-| Single `DemoContext` state | Cross-module consistency and simple persistence | A large state tree is acceptable for this demo, not a scalable production store |
-| Pure calculations for reports/KPIs | Testable, consistent after edits | Recomputed in the browser; not suited to large datasets |
-| localStorage with debounce | Persistence across refresh without a backend | Browser-specific; can be cleared or blocked |
-| Feature-first structure | Each module owns its UI and calculations | More files than a small demo would need |
-| UI role simulation | Demonstrates conditional interfaces | Not a security model and must never be presented as one |
-| Local CSV/Canvas exports | Real downloadable artifacts without a server | No server-side report rendering or audit trail |
-| Lazy routes + shared UI primitives | Faster initial route loading and consistent interaction patterns | Shared chart chunk remains relatively large |
-| Fixed demo snapshot | Stable screenshots, tests and review | Data does not follow the real current date |
-| RTL logical properties | Real bidirectional layout, not mirrored hacks | Requires discipline across all new components |
+|---|---|---|
+| Separate showcase implementation | Protect production source and customer data | Not an exact replica |
+| Deterministic synthetic seed | Reproducible tests/screenshots; honest frontend-only demo | No multi-user behavior |
+| DemoContext + typed actions | Cross-module consistency and simple persistence | Large state tree for a demo |
+| localStorage + debounce | Persistence without a backend | Browser-local, clearable |
+| Pure report calculations | Testable and consistent after edits | Not suited to large datasets |
+| UI role simulation | Demonstrates conditional interfaces | Not a security model |
+| Local CSV/Canvas exports | Real artifacts without a server | No server rendering/audit trail |
+| Production service layer | Centralizes business operations | No repository abstraction |
+| Route middleware + selective scoping | Pragmatic access control | Not a universal policy layer |
+| Queue jobs with fallback | Handles large report/certificate workloads | Operational complexity |
 
----
+Production decisions: [Production Architecture](docs/PRODUCTION-ARCHITECTURE.md) and
+[Backend Architecture](docs/BACKEND-ARCHITECTURE.md).
 
-## Automated testing and verified results
+## 16. Testing and validation
 
-Executed in `demo/frontend`:
+The showcase's last recorded application validation (12 December 2026) reports:
 
-| Check | Command | Result |
-| --- | --- | --- |
-| TypeScript | `npm run typecheck` | Passed |
-| Lint | `npm run lint` | Passed |
-| Tests | `npm test` | **8 files · 42 tests passed** |
-| Production build | `npm run build` | Passed; `dist/` generated |
-| Production dependency audit | `npm audit --omit=dev` | **0 vulnerabilities** |
+| Check | Result |
+|---|---|
+| TypeScript | Passed |
+| ESLint | Passed |
+| Vitest | 8 files, 42 tests passed |
+| Production build | Passed |
+| Production dependency audit | 0 vulnerabilities |
+| Lighthouse (10 routes) | Accessibility 100, Best Practices 100, SEO 100 |
+| Responsive checks | 40 route/viewport combinations, 0 overflows |
 
-Test coverage includes:
+These are demonstration-quality checks, not a production security assessment. This documentation-only
+change did not rerun the application build; it was validated with `git diff --check`, Markdown lint,
+relative-link checks, Mermaid rendering, and a secret/infrastructure scan.
 
-- deterministic seed integrity, uniqueness and relational validity
-- attendance calculations, time-window validation and scoped summaries
-- Arabic search normalization, filters, sorting, pagination and tenure
-- report aggregation, date scoping, performance ordering and task totals
-- Arabic/English key parity and copy completeness
-- localStorage round-trip, malformed-data recovery and reset
-- CSV escaping and filename handling
-- rendered English employee directory, search filtering, language/RTL switching and admin/viewer
-  visibility
+Full report: [Validation](docs/validation.md).
 
-Additional browser checks performed on the implemented build:
+## 17. Screenshots gallery
 
-- Employee creation through the modal, including toast and updated totals.
-- Viewer mode banner and hidden management controls.
-- Full Arabic ↔ English switch with RTL direction update.
-- Attendance edit with automatic working-hour recalculation.
-- Task movement to the next stage with updated state.
-- Certificate PNG generation and simulated batch progress to 100%.
-- Reset Demo Data returning the store to the original 40-employee seed.
-- CSV download containing Arabic headers and attendance rows.
-- Lighthouse audits across all ten routes: **Accessibility 100, Best Practices 100, SEO 100**.
-- Responsive geometry checks at 390px and 1440px: no horizontal page overflow.
+All screenshots are captured from the public showcase with synthetic data.
 
-These are demonstration-quality checks, not a production security assessment, load test or formal
-WCAG certification.
+| Dashboard | Employees |
+| :---: | :---: |
+| <img src="assets/screenshots/01-dashboard.png" alt="Skill-Up showcase dashboard with workforce KPIs and charts" width="640" /> | <img src="assets/screenshots/02-employees.png" alt="Employee directory with search, filters and pagination" width="640" /> |
+| **Organizations** | **Attendance** |
+| <img src="assets/screenshots/03-organizations.png" alt="Organization cards and workspace metrics" width="640" /> | <img src="assets/screenshots/04-attendance.png" alt="Daily attendance table with status filters and calculated hours" width="640" /> |
+| **Tasks** | **Reports** |
+| <img src="assets/screenshots/05-tasks.png" alt="Four-column task board with priorities and progress" width="640" /> | <img src="assets/screenshots/06-reports.png" alt="Attendance analytics with date range and charts" width="640" /> |
+| **Certificates** | **Mobile** |
+| <img src="assets/screenshots/07-certificates.png" alt="Certificate studio with live Arabic certificate preview" width="640" /> | <img src="assets/screenshots/08-mobile-responsive.png" alt="Mobile showcase dashboard at 390px" width="240" /> |
 
----
-
-## Local development
-
-Requirements: **Node.js >= 20.19** (Node 22 recommended; see `demo/frontend/.nvmrc`).
+## 18. Development guide
 
 ```bash
 cd demo/frontend
@@ -583,99 +381,67 @@ npm run dev
 ```
 
 | Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Vite development server |
+|---|---|
+| `npm run dev` | Vite development server |
 | `npm run typecheck` | Strict TypeScript build check |
 | `npm run lint` | ESLint |
-| `npm test` | Vitest test suite |
-| `npm run test:watch` | Vitest watch mode |
+| `npm test` | Vitest suite |
 | `npm run build` | Production build in `dist/` |
-| `npm run preview` | Preview production build |
+| `npm run preview` | Preview the production build |
 
-No environment variables are needed and the app makes no backend requests.
+Node.js `>=20.19` is required. No environment variables or backend are needed. See
+[Validation](docs/validation.md) for the recorded application checks.
 
----
+## 19. Deployment
 
-## Vercel deployment
-
-The repository is configured for a static SPA deployment.
+### Public showcase
 
 | Setting | Value |
-| --- | --- |
-| Framework preset | Vite |
-| Root Directory | `demo/frontend` |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
+|---|---|
+| Host | Vercel |
+| Root directory | `demo/frontend` |
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
 | Node.js | 22 |
-| Environment variables | none |
-| Backend required | false |
+| Environment variables | None |
 
-`demo/frontend/vercel.json` supplies:
+`demo/frontend/vercel.json` provides the SPA fallback and baseline security headers.
 
-- SPA fallback rewrite to `/index.html` for direct route navigation
-- `X-Content-Type-Options: nosniff`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- a restrictive `Permissions-Policy`
+### Production
 
-The verified production deployment is available at
-[skill-up-showcase.vercel.app](https://skill-up-showcase.vercel.app).
+The production application is a Laravel deployment serving the SPA shell and API, with queue/cron
+processes and private file storage. Hostnames, IP addresses, server paths, and operational procedures
+are intentionally omitted. The verified public endpoint is <https://skillup01.com>.
 
----
+## 20. Security and privacy boundaries
 
-## Project limitations
+- The production source, database, credentials, customer records, and infrastructure are private.
+- This repository contains no production source, `.env` files, tokens, private endpoints, customer
+  records, or internal security reports.
+- The showcase uses fictional names, organizations, emails, phones, and records.
+- The showcase sends no application data to a server.
+- Admin/Viewer is a UI simulation, not authentication or authorization.
+- Production architecture is documented only at a sanitized level; sensitive implementation details
+  are withheld.
+- No open-source license is granted. All rights reserved.
 
-- The dataset is a fixed synthetic snapshot dated 10 December 2026.
-- State is browser-local; clearing site data removes edits.
-- No backend, real authentication, server-side authorization, database or audit persistence exists.
-- Admin/Viewer is not a security boundary.
-- Bulk certificate generation is a progress simulation, not a queued job.
-- Client workforce size is an account metric, not a live employee join.
-- Organizations are a demo-only workspace concept.
-- Daily attendance editing and the Kanban board are Showcase workflows.
-- The Showcase is intentionally scoped and does not include the company's production systems or full
-  operational scope.
-- Notifications are derived UI alerts, not a push service.
-- Reports are computed in the browser and may not be suitable for very large datasets.
-- No email, SMS, calendar, biometric, payroll, banking or document-management integrations exist.
-- Native date/time inputs and fonts vary slightly by browser and operating system.
-- Modern evergreen browsers are required; legacy browsers are not supported.
+## 21. Technical documentation index
 
-Do not enter real employee, attendance, payroll or client information into this demo.
-
----
-
-## Privacy and publication boundaries
-
-- Every record, name, contact detail, identifier and organization in this repository is synthetic.
-- The showcase has no connection to production infrastructure, databases or customer systems.
-- No credentials, tokens, `.env` files, private API endpoints or production URLs are included.
-- Screenshots were captured from the showcase with synthetic data and reviewed before publication.
-- Private company documentation, screenshots and reference materials are kept outside this repository
-  and are not part of the public release.
-- No client-specific implementation details or proprietary source excerpts are published.
-- Exports happen locally in the browser; the application sends no data to a server.
-- The Admin/Viewer toggle must not be described as real authentication or authorization.
-- This repository is provided for portfolio and technical-review purposes. **No open-source license
-  has been granted.** All rights reserved unless a separate license is explicitly approved.
-
----
-
-## Documentation
-
-- [Architecture](docs/architecture.md) — runtime layers, state lifecycle, data model and verification
-  strategy.
-- [Demo boundaries](docs/demo-boundaries.md) — implemented browser behavior vs. simulated/absent
-  backend behavior.
-- [Validation report](docs/validation.md) — commands, test inventory, Lighthouse results, responsive
-  checks and publication checklist.
-
-## Repository integration
-
-`showcase.json` provides machine-readable metadata for a portfolio dashboard, including repository
-URL, screenshot paths, technology list, architecture notes and `backend_required: false`. The verified
-production URL is included above and in the metadata file.
-
----
+| Document | Scope |
+|---|---|
+| [Production Architecture](docs/PRODUCTION-ARCHITECTURE.md) | System context, layers, deployment, confirmed architecture |
+| [Backend Architecture](docs/BACKEND-ARCHITECTURE.md) | Laravel structure, controllers, services, models, observers, errors |
+| [Frontend Architecture](docs/FRONTEND-ARCHITECTURE.md) | Production React SPA and separate showcase frontend |
+| [API Design](docs/API-DESIGN.md) | Resource model, validation, responses, errors, integration |
+| [Database Architecture](docs/DATABASE-ARCHITECTURE.md) | Engine caveat, ER model, keys, consistency |
+| [Authentication](docs/AUTHENTICATION.md) | Sanctum login, token lifecycle, protected requests |
+| [Authorization](docs/AUTHORIZATION.md) | Roles, middleware, scoping, ownership, UI vs server |
+| [Business Logic](docs/BUSINESS-LOGIC.md) | Employee, attendance, task, client, report, certificate workflows |
+| [Queue Processing](docs/QUEUE-PROCESSING.md) | Queue config, jobs, workers, retries, artifacts |
+| [Showcase Architecture](docs/architecture.md) | Frontend-only showcase structure and state |
+| [Demo Boundaries](docs/demo-boundaries.md) | Implemented vs simulated vs absent showcase behavior |
+| [Validation](docs/validation.md) | Recorded application validation and publication checklist |
 
 ## License
 

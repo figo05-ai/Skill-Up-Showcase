@@ -1,7 +1,10 @@
-# Frontend Architecture
+# Showcase Frontend Architecture
 
-This document describes the implemented Skill-Up Showcase frontend. The application is a
-browser-only React SPA; it has no API, server, database or background worker.
+This document describes the **public showcase frontend only**. The production Skill-Up system is a
+separate Laravel + React application documented in [Production Architecture](PRODUCTION-ARCHITECTURE.md),
+[Backend Architecture](BACKEND-ARCHITECTURE.md), and [Frontend Architecture](FRONTEND-ARCHITECTURE.md).
+
+The showcase is a browser-only React SPA; it has no API, server, database or background worker.
 
 ## Runtime layers
 

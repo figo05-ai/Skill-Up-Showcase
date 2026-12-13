@@ -1,7 +1,11 @@
 # Demo Boundaries
 
-Skill-Up Showcase is an interactive frontend demonstration. This document separates genuinely
-implemented browser behavior from simulated or intentionally absent backend behavior.
+Skill-Up Showcase is an interactive frontend demonstration. The production Skill-Up platform is a
+separate private Laravel + React system; its sanitized architecture is documented in
+[Production Architecture](PRODUCTION-ARCHITECTURE.md).
+
+This document separates genuinely implemented browser behavior from simulated or intentionally absent
+backend behavior in the public showcase.
 
 ## Implemented in the browser
 

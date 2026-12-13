@@ -1,12 +1,17 @@
 # Validation Report
 
+> **Scope note:** this is the recorded application validation for the frontend-only showcase
+> (12 December 2026). The later documentation-only upgrade did not modify application code,
+> dependencies, screenshots, or deployment configuration, and did not rerun the application build.
+> Documentation-specific checks are reported in the final task report.
+
 Release candidate validation for the frontend-only Skill-Up Showcase.
 
 - Validation date: 12 December 2026
 - Application path: `demo/frontend`
 - Runtime: Node.js 22
 - Deployment status: live in production
-- Production URL: https://skill-up-showcase.vercel.app
+- Production URL: <https://skill-up-showcase.vercel.app>
 
 ## Required commands
 
